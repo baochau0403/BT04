@@ -14,6 +14,7 @@ import LoginPage from './pages/login.jsx';
 import { AuthWrapper } from './components/context/auth.context.jsx';
 
 const router = createBrowserRouter([
+    
     {
         path: "/",
         element: <App />,

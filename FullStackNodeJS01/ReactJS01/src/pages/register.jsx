@@ -40,58 +40,81 @@ const RegisterPage = () => {
                     <legend>Đăng Ký Tài Khoản</legend>
 
                     <Form
-                        name="basic"
-                        onFinish={onFinish}
-                        autoComplete="off"
-                        layout='vertical'
-                    >
+    name="basic"
+    onFinish={onFinish}
+    autoComplete="off"
+    layout='vertical'
+>
 
-                        <Form.Item
-                            label="Email"
-                            name="email"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Please input your email!',
-                                },
-                            ]}
-                        >
-                            <Input />
-                        </Form.Item>
+    {/* EMAIL */}
+    <Form.Item
+        label="Email"
+        name="email"
+        rules={[
+            { required: true, message: 'Email không được để trống!' },
+            { type: "email", message: "Email không hợp lệ!" }
+        ]}
+    >
+        <Input placeholder="Nhập email..." />
+    </Form.Item>
 
-                        <Form.Item
-                            label="Password"
-                            name="password"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Please input your password!',
-                                },
-                            ]}
-                        >
-                            <Input.Password />
-                        </Form.Item>
+    {/* PASSWORD */}
+    <Form.Item
+        label="Password"
+        name="password"
+        rules={[
+            { required: true, message: 'Password không được để trống!' },
+            { min: 6, message: 'Password phải ít nhất 6 ký tự!' },
+            {
+                validator: (_, value) =>
+                    value && value.includes(" ")
+                        ? Promise.reject("Password không được chứa khoảng trắng!")
+                        : Promise.resolve()
+            }
+        ]}
+    >
+        <Input.Password placeholder="Nhập mật khẩu..." />
+    </Form.Item>
 
-                        <Form.Item
-                            label="Name"
-                            name="name"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Please input your name!',
-                                },
-                            ]}
-                        >
-                            <Input />
-                        </Form.Item>
+    {/* CONFIRM PASSWORD */}
+    <Form.Item
+        label="Confirm Password"
+        name="confirmPassword"
+        dependencies={["password"]}
+        rules={[
+            { required: true, message: 'Vui lòng nhập lại mật khẩu!' },
+            ({ getFieldValue }) => ({
+                validator(_, value) {
+                    if (!value || getFieldValue("password") === value) {
+                        return Promise.resolve();
+                    }
+                    return Promise.reject("Mật khẩu nhập lại không khớp!");
+                }
+            })
+        ]}
+    >
+        <Input.Password placeholder="Nhập lại mật khẩu..." />
+    </Form.Item>
 
-                        <Form.Item>
-                            <Button type="primary" htmlType="submit">
-                                Submit
-                            </Button>
-                        </Form.Item>
+    {/* NAME */}
+    <Form.Item
+        label="Name"
+        name="name"
+        rules={[
+            { required: true, message: 'Tên không được để trống!' },
+            { min: 2, message: "Tên phải có ít nhất 2 ký tự!" }
+        ]}
+    >
+        <Input placeholder="Nhập tên..." />
+    </Form.Item>
 
-                    </Form>
+    <Form.Item>
+        <Button type="primary" htmlType="submit" block>
+            Submit
+        </Button>
+    </Form.Item>
+</Form>
+
 
                     <Link to={"/"}>
                         <ArrowLeftOutlined /> Quay lại trang chủ

@@ -27,3 +27,6 @@ app.use('/v1/api', apiRoutes);
         console.log(">>> Error connect to database:", error);
     }
 })();
+
+const productRoutes = require('./routes/productRoutes');
+app.use('/v1/api', productRoutes);

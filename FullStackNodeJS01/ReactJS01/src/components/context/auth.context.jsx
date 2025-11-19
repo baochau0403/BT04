@@ -9,7 +9,7 @@ export const AuthContext = createContext(
         appLoading: true,
      });
 
-export const AuthWrapper = ({ props }) => {
+export const AuthWrapper = ({ children }) => {
     const [auth, setAuth] = useState({
         isAuthenticated: false,
         user: {
@@ -17,13 +17,15 @@ export const AuthWrapper = ({ props }) => {
             name: ""
         }
     });
+
     const [appLoading, setAppLoading] = useState(true);
 
     return (
         <AuthContext.Provider value={{ 
             auth, setAuth, appLoading, setAppLoading 
-            }}>
-                {props.children}
-            </AuthContext.Provider>
+        }}>
+            {children}
+        </AuthContext.Provider>
     );
-}    
+};
+    

@@ -25,7 +25,7 @@ const auth = (req, res, next) => {
             }
         } else {
             return res.status(401).json({
-                message: "Bạn chă truyền Access Token ở header/ hoặc token bị hết hạn"
+                message: "Bạn chưa truyền Access Token ở header/ hoặc token bị hết hạn"
             })
         }
     }

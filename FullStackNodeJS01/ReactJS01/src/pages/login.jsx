@@ -47,44 +47,54 @@ const LoginPage = () => {
                 }}>
 
                     <legend>Đăng Nhập</legend>
-                    <Form
-                        name="basic"
-                        onFinish={onFinish}
-                        autoComplete="off"
-                        layout='vertical'
-                    >
+                   <Form
+    name="basic"
+    onFinish={onFinish}
+    autoComplete="off"
+    layout='vertical'
+>
 
-                        <Form.Item
-                            label="Email"
-                            name="email"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Please input your email!',
-                                },
-                            ]}
-                        >
-                            <Input />
-                        </Form.Item>
+    {/* EMAIL */}
+    <Form.Item
+        label="Email"
+        name="email"
+        rules={[
+            {
+                required: true,
+                message: 'Email không được để trống!',
+            },
+            {
+                type: "email",
+                message: "Email không hợp lệ!",
+            }
+        ]}
+    >
+        <Input placeholder="Nhập email..." />
+    </Form.Item>
 
-                        <Form.Item
-                            label="Password"
-                            name="password"
-                            rules={[
-                                {
-                                    required: true,
-                                    message: 'Please input your password!',
-                                },
-                            ]}
-                        >
-                            <Input.Password />
-                        </Form.Item>
+    {/* PASSWORD */}
+    <Form.Item
+        label="Password"
+        name="password"
+        rules={[
+            {
+                required: true,
+                message: 'Password không được để trống!',
+            },
+            {
+                min: 6,
+                message: "Password phải ít nhất 6 ký tự!",
+            }
+        ]}
+    >
+        <Input.Password placeholder="Nhập mật khẩu..." />
+    </Form.Item>
 
-                        <Form.Item>
-                            <Button type="primary" htmlType="submit">
-                                Login
-                            </Button>
-                        </Form.Item>
+    <Form.Item>
+        <Button type="primary" htmlType="submit">
+            Login
+        </Button>
+    </Form.Item>
 
                     </Form>
 
