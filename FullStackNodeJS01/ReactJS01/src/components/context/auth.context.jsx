@@ -1,20 +1,22 @@
 import { createContext, useState } from "react";
 
-export const AuthContext = createContext(
-    { isAuthenticated: false,
-        user: {
-            email: "",
-            name: ""
-        },
-        appLoading: true,
-     });
+export const AuthContext = createContext({
+    isAuthenticated: false,
+    user: {
+        email: "",
+        name: "",
+        role: ""
+    },
+    appLoading: true,
+});
 
 export const AuthWrapper = ({ children }) => {
     const [auth, setAuth] = useState({
         isAuthenticated: false,
         user: {
             email: "",
-            name: ""
+            name: "",
+            role: ""
         }
     });
 
@@ -28,4 +30,3 @@ export const AuthWrapper = ({ children }) => {
         </AuthContext.Provider>
     );
 };
-    
