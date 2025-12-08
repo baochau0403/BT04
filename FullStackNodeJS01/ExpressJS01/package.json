@@ -21,7 +21,8 @@
     "express-rate-limit": "^8.2.1",
     "joi": "^17.4.2",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.19.3"
+    "mongoose": "^8.19.3",
+    "multer": "^2.0.2"
   },
   "devDependencies": {
     "@babel/core": "^7.28.5",

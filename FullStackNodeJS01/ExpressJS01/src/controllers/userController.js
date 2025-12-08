@@ -4,6 +4,14 @@ const jwt = require("jsonwebtoken");
 
 const createUser = async (req, res) => {
     const { name, email, password, role } = req.body;
+    
+    if (!name || !email || !password) {
+        return res.status(400).json({ 
+            EC: 1, 
+            EM: "Name, email and password are required" 
+        });
+    }
+    
     try {
         const existingUser = await User.findOne({ email });
         if (existingUser) {
@@ -84,7 +92,7 @@ const handleLogin = async (req, res) => {
             user: {
                 id: user._id,
                 email: user.email,
-                name: user.name,
+                name: user.name || "User",
                 role: user.role || "User"
             }
         });
@@ -114,7 +122,7 @@ const getAccount = async (req, res) => {
             user: {
                 id: user._id,
                 email: user.email,
-                name: user.name,
+                name: user.name || "User",
                 role: user.role || "User"
             }
         });
@@ -141,7 +149,7 @@ const getAllUsers = async (req, res) => {
         
         const formattedUsers = users.map(user => ({
             id: user._id.toString(),
-            name: user.name,
+            name: user.name || "Chưa có tên",
             email: user.email,
             role: user.role || "User",
             createdAt: user.createdAt
