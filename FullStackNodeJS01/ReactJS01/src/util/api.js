@@ -17,12 +17,29 @@ const getUsersApi = () => {
     return axios.get(URL_API);
 }
 
-const getProductsApi = (page = 1, limit = 10, category = '', search = '') => {
-    let URL_API = `/v1/api/products?page=${page}&limit=${limit}`;
-    if (category) URL_API += `&category=${category}`;
-    if (search) URL_API += `&search=${search}`;
-    return axios.get(URL_API);
-}
+const getProductsApi = (
+  page = 1,
+  limit = 12,
+  category = "",
+  search = "",
+  minPrice = null,
+  maxPrice = null,
+  inStock = false,
+  sort = "newest"
+) => {
+  const params = new URLSearchParams();
+  params.append("page", page);
+  params.append("limit", limit);
+  if (category) params.append("category", category);
+  if (search) params.append("search", search);
+  if (minPrice !== null) params.append("minPrice", minPrice);
+  if (maxPrice !== null) params.append("maxPrice", maxPrice);
+  if (inStock) params.append("inStock", "true");
+  if (sort) params.append("sort", sort);
+
+  const URL_API = `/v1/api/products?${params.toString()}`;
+  return axios.get(URL_API);
+};
 
 const getProductsByCategoryApi = (category, page = 1, limit = 10) => {
     const URL_API = `/v1/api/products/category/${category}?page=${page}&limit=${limit}`;
